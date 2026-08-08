@@ -14,7 +14,7 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt pytest
       - name: 진입점 임포트 확인
-        run: python -c "import sys; sys.path.insert(0,'src'); import config, data, sim, policies, forecasts, run_sim, sweep_cost, sweep_service, sweep_transform"
+        run: python -c "import sys; sys.path.insert(0,'src'); import config, data, sim, policies, forecasts, levels, run_sim, run_levels, sweep_cost, sweep_service, sweep_transform"
         env:
           PYTHONUTF8: "1"
       - run: pytest -q tests

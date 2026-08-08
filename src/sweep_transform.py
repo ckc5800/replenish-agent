@@ -55,7 +55,7 @@ def main():
     from data import load_sample
 
     targets, _ = load_sample(args.n_series)
-    fc = forecasts.load_or_build(targets, args.n_series)
+    fc = forecasts.load_or_build(targets, str(args.n_series))
     cover = LEAD_TIME + REVIEW_PERIOD
     h, p = args.holding_cost, args.stockout_cost
     target_sl = critical_ratio_multiperiod(h, p, cover)

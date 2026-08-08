@@ -22,15 +22,16 @@ BATCH = 64
 QLEVELS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
 
-def cache_path(n_series: int) -> Path:
-    return DATA_DIR / f"chronos_review_q_{n_series}_L{LEAD_TIME}R{REVIEW_PERIOD}D{SIM_DAYS}.npz"
+def cache_path(tag: str) -> Path:
+    """tag는 시리즈 집합을 식별한다 — 바닥 레벨은 '500', 집계 레벨은 'store10' 등."""
+    return DATA_DIR / f"chronos_review_q_{tag}_L{LEAD_TIME}R{REVIEW_PERIOD}D{SIM_DAYS}.npz"
 
 
 def n_reviews() -> int:
     return int(np.ceil(SIM_DAYS / REVIEW_PERIOD))
 
 
-def build(targets: list[np.ndarray], n_series: int) -> dict:
+def build(targets: list[np.ndarray]) -> dict:
     """(n_series, n_reviews, cover, n_q) 분위수와 (…, cover) 평균을 만든다."""
     import torch
     from chronos import BaseChronosPipeline
@@ -69,16 +70,16 @@ def build(targets: list[np.ndarray], n_series: int) -> dict:
     print(f"  ({round(time.perf_counter() - t0, 1)}s)")
 
     return {"quantiles": q_out, "mean": mean_out,
-            "qlevels": np.array(QLEVELS), "n_series": n_series}
+            "qlevels": np.array(QLEVELS), "n_series": len(targets)}
 
 
-def load_or_build(targets: list[np.ndarray], n_series: int) -> dict:
-    path = cache_path(n_series)
+def load_or_build(targets: list[np.ndarray], tag: str) -> dict:
+    path = cache_path(tag)
     if path.exists():
         z = np.load(path)
         return {"quantiles": z["quantiles"], "mean": z["mean"],
                 "qlevels": z["qlevels"], "n_series": int(z["n_series"])}
-    out = build(targets, n_series)
+    out = build(targets)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **out)
     print(f"[forecast] 저장: {path}")
@@ -95,7 +96,7 @@ def main():
     targets, _ = load_sample(args.n_series)
     print(f"[forecast] {len(targets)}개 시리즈 × {n_reviews()}회 리뷰, "
           f"cover={LEAD_TIME + REVIEW_PERIOD}일, q={QLEVELS}")
-    load_or_build(targets, args.n_series)
+    load_or_build(targets, str(args.n_series))
 
 
 if __name__ == "__main__":

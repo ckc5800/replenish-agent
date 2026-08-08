@@ -36,7 +36,7 @@ def main():
     from data import load_sample
 
     targets, _ = load_sample(args.n_series)
-    fc = forecasts.load_or_build(targets, args.n_series)
+    fc = forecasts.load_or_build(targets, str(args.n_series))
 
     print(f"[sweep] {len(targets)}개 시리즈 | L={LEAD_TIME} R={REVIEW_PERIOD} | "
           f"{SIM_DAYS}일 | h={HOLDING} 고정, p 스윕 {STOCKOUT_COSTS}")

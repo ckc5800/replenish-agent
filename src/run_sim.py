@@ -60,12 +60,15 @@ def chronos_levels(fc: dict, series_idx: int, service_level: float) -> dict:
 
 
 def evaluate(targets: list[np.ndarray], fc: dict | None, *, holding: float,
-             stockout: float, observe: str = "demand") -> dict:
+             stockout: float, observe: str = "demand", raw: bool = False):
     """모든 정책을 같은 표본·같은 공급 조건에서 돌려 정책별 집계를 돌려준다.
 
     비용 파라미터를 인자로 받는 이유: h와 p의 비율이 목표 서비스 수준을 정하고,
     그 목표가 정책 순위를 바꾼다. 한 조합의 결과만 보고하면 결론이 자의적이 된다
     (sweep_cost.py가 이 함수를 비율별로 반복 호출한다).
+
+    raw=True면 (집계, 시리즈별 원자료)를 함께 돌려준다 — 평균 우위가 시리즈 단위
+    우위인지 페어드로 확인할 때 필요하다(표본이 작으면 평균만으로 단정할 수 없다).
     """
     cover = LEAD_TIME + REVIEW_PERIOD
     # 단일기간 임계비가 아니라 보호 구간을 반영한 다기간 임계비를 목표로 삼는다.
@@ -82,7 +85,8 @@ def evaluate(targets: list[np.ndarray], fc: dict | None, *, holding: float,
                          holding_cost=holding, stockout_cost=stockout,
                          observe=observe)
             per_policy.setdefault(name, []).append(r)
-    return {name: aggregate(rs) for name, rs in per_policy.items()}
+    summary = {name: aggregate(rs) for name, rs in per_policy.items()}
+    return (summary, per_policy) if raw else summary
 
 
 def print_table(summary: dict) -> None:
@@ -137,7 +141,7 @@ def main():
     if not args.no_chronos:
         import forecasts
 
-        fc = forecasts.load_or_build(targets, args.n_series)
+        fc = forecasts.load_or_build(targets, str(args.n_series))
         fc_meta = {"model": forecasts.MODEL_ID, "context_len": forecasts.CONTEXT_LEN,
                    "qlevels": list(map(float, fc["qlevels"]))}
 

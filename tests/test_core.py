@@ -7,7 +7,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import policies as P  # noqa: E402
-from run_sim import quantile_at  # noqa: E402
+from levels import zero_share  # noqa: E402
+from run_sim import evaluate, quantile_at  # noqa: E402
 from sim import aggregate, simulate  # noqa: E402
 
 BASE = dict(lead_time=2, review_period=3, holding_cost=1.0, stockout_cost=9.0)
@@ -128,6 +129,26 @@ def test_invalid_inputs_raise():
         run(np.ones(3), lambda ctx: -5.0)        # 음수 발주는 정책 버그
     with pytest.raises(ValueError):
         run(np.ones(3), lambda ctx: float("nan"))
+
+
+def test_zero_share_measures_intermittency():
+    """간헐성 척도 — 바닥 레벨은 높고 집계할수록 0에 수렴한다."""
+    assert zero_share([np.array([0.0, 1.0, 0.0, 2.0])]) == pytest.approx(0.5)
+    assert zero_share([np.ones(10), np.zeros(10)]) == pytest.approx(0.5)
+
+
+def test_evaluate_raw_returns_per_series_results():
+    """페어드 비교에 쓰는 원자료 경로 — 정책마다 시리즈 수만큼 결과가 나와야 한다."""
+    rng = np.random.default_rng(2)
+    targets = [rng.poisson(2.0, size=200).astype(float) for _ in range(3)]
+    summary, per_policy = evaluate(targets, None, holding=1.0, stockout=126.0,
+                                   raw=True)
+    assert set(summary) == set(per_policy)
+    assert all(len(rs) == 3 for rs in per_policy.values())
+    # 집계는 원자료의 합과 일치해야 한다
+    for name, rs in per_policy.items():
+        assert summary[name]["total_cost"] == pytest.approx(
+            sum(r["total_cost"] for r in rs))
 
 
 def test_higher_service_level_costs_more_inventory():
