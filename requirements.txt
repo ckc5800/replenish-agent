@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.2
+pyarrow>=17.0
+datasets>=3.0
+# Chronos 분위수 예측을 사전 계산할 때만 필요 (CI는 통계 정책만 돌린다):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install chronos-forecasting

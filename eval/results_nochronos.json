@@ -1,0 +1,67 @@
+{
+  "run": {
+    "timestamp_utc": "2026-08-08T11:20:24+00:00",
+    "n_series": 500,
+    "sim_days": 84,
+    "lead_time": 7,
+    "review_period": 7,
+    "cover": 14,
+    "holding_cost": 1.0,
+    "stockout_cost": 126.0,
+    "service_level": 0.9,
+    "service_level_single_period": 0.9921259842519685,
+    "observe": "demand",
+    "chronos": null
+  },
+  "baseline_policy": "fixed_qty",
+  "summary": {
+    "fixed_qty": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.9297578884699345,
+      "fill_rate_macro": 0.8859195807672756,
+      "n_series_zero_demand": 0,
+      "total_cost": 1522605.75,
+      "holding_cost": 853640.25,
+      "stockout_cost": 668965.5,
+      "avg_on_hand": 20.324767857142856,
+      "stockout_day_rate": 3.592,
+      "ordered_units": 74307.25
+    },
+    "ma28_nosafety": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.8685519613679963,
+      "fill_rate_macro": 0.7899750630192658,
+      "n_series_zero_demand": 0,
+      "total_cost": 1689340.0,
+      "holding_cost": 437467.0,
+      "stockout_cost": 1251873.0,
+      "avg_on_hand": 10.415880952380952,
+      "stockout_day_rate": 7.1,
+      "ordered_units": 62350.5
+    },
+    "ma28": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.946075510719495,
+      "fill_rate_macro": 0.9112333565446433,
+      "n_series_zero_demand": 0,
+      "total_cost": 1182869.3039605143,
+      "holding_cost": 669308.1061548803,
+      "stockout_cost": 513561.1978056356,
+      "avg_on_hand": 15.935907289401912,
+      "stockout_day_rate": 2.876,
+      "ordered_units": 71478.5149610619
+    },
+    "oracle": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.995799431104055,
+      "fill_rate_macro": 0.9936737705502785,
+      "n_series_zero_demand": 0,
+      "total_cost": 412653.0,
+      "holding_cost": 372648.0,
+      "stockout_cost": 40005.0,
+      "avg_on_hand": 8.872571428571428,
+      "stockout_day_rate": 0.186,
+      "ordered_units": 64906.5
+    }
+  }
+}

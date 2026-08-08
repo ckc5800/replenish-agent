@@ -1,0 +1,230 @@
+{
+  "run": {
+    "timestamp_utc": "2026-08-08T11:18:24+00:00",
+    "n_series": 500,
+    "sim_days": 84,
+    "cover": 14,
+    "holding_cost": 1.0,
+    "stockout_cost": 126.0,
+    "target_service_level": 0.9,
+    "observe": "demand",
+    "sl_grid": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.98
+    ],
+    "q_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "note": "각 정책군의 최적 조준은 평가 데이터에서 선택 — 낙관 편향 있음"
+  },
+  "families": {
+    "ma28": {
+      "aim": "target_service_level",
+      "best_aim": 0.95,
+      "at_grid_boundary": false,
+      "best": {
+        "n_series": 500,
+        "fill_rate_weighted": 0.9562672807729687,
+        "fill_rate_macro": 0.9273408985809404,
+        "n_series_zero_demand": 0,
+        "total_cost": 1159948.3700689937,
+        "holding_cost": 743450.6346393264,
+        "stockout_cost": 416497.7354296682,
+        "avg_on_hand": 17.701205586650634,
+        "stockout_day_rate": 2.224,
+        "ordered_units": 73253.23647936422
+      },
+      "grid": {
+        "0.1": {
+          "total_cost": 2876155.191234303,
+          "fill_rate_weighted": 0.7271980781434021,
+          "avg_on_hand": 6.620685714985783
+        },
+        "0.3": {
+          "total_cost": 2098650.855425921,
+          "fill_rate_weighted": 0.8178168267506509,
+          "avg_on_hand": 8.656932059984795
+        },
+        "0.5": {
+          "total_cost": 1689340.0,
+          "fill_rate_weighted": 0.8685519613679963,
+          "avg_on_hand": 10.415880952380952
+        },
+        "0.7": {
+          "total_cost": 1385697.6538719393,
+          "fill_rate_weighted": 0.9096929105673912,
+          "avg_on_hand": 12.515217218373909
+        },
+        "0.8": {
+          "total_cost": 1264768.591460688,
+          "fill_rate_weighted": 0.9284630963544046,
+          "avg_on_hand": 13.89218730576414
+        },
+        "0.85": {
+          "total_cost": 1219397.1513031905,
+          "fill_rate_weighted": 0.9371506394681745,
+          "avg_on_hand": 14.781858759824713
+        },
+        "0.9": {
+          "total_cost": 1182869.3039605143,
+          "fill_rate_weighted": 0.946075510719495,
+          "avg_on_hand": 15.935907289401912
+        },
+        "0.95": {
+          "total_cost": 1159948.3700689937,
+          "fill_rate_weighted": 0.9562672807729687,
+          "avg_on_hand": 17.701205586650634
+        },
+        "0.98": {
+          "total_cost": 1166213.7457585114,
+          "fill_rate_weighted": 0.9646048068903934,
+          "avg_on_hand": 19.740956933062513
+        }
+      }
+    },
+    "chronos_normal": {
+      "aim": "target_service_level",
+      "best_aim": 0.98,
+      "at_grid_boundary": true,
+      "best": {
+        "n_series": 500,
+        "fill_rate_weighted": 0.9065149098297856,
+        "fill_rate_macro": 0.7815889220050557,
+        "n_series_zero_demand": 0,
+        "total_cost": 1481303.8180020528,
+        "holding_cost": 590978.9298970745,
+        "stockout_cost": 890324.8881049799,
+        "avg_on_hand": 14.070926902311296,
+        "stockout_day_rate": 6.494,
+        "ordered_units": 67377.97769214565
+      },
+      "grid": {
+        "0.1": {
+          "total_cost": 4096385.253446643,
+          "fill_rate_weighted": 0.5935171419132097,
+          "avg_on_hand": 5.360961739450097
+        },
+        "0.3": {
+          "total_cost": 3351431.643093138,
+          "fill_rate_weighted": 0.6771343084243258,
+          "avg_on_hand": 6.584581608975522
+        },
+        "0.5": {
+          "total_cost": 2828776.243112622,
+          "fill_rate_weighted": 0.736813174319657,
+          "avg_on_hand": 7.672886655059111
+        },
+        "0.7": {
+          "total_cost": 2339175.1792319915,
+          "fill_rate_weighted": 0.7940310882421617,
+          "avg_on_hand": 8.990166538922518
+        },
+        "0.8": {
+          "total_cost": 2092467.0231470237,
+          "fill_rate_weighted": 0.8239267892071611,
+          "avg_on_hand": 9.895162494932444
+        },
+        "0.85": {
+          "total_cost": 1961961.6893978857,
+          "fill_rate_weighted": 0.8402741060312201,
+          "avg_on_hand": 10.494728470201782
+        },
+        "0.9": {
+          "total_cost": 1816214.7642110065,
+          "fill_rate_weighted": 0.859101356020402,
+          "avg_on_hand": 11.293736656096732
+        },
+        "0.95": {
+          "total_cost": 1635380.5704572627,
+          "fill_rate_weighted": 0.8836270542938838,
+          "avg_on_hand": 12.54948532634454
+        },
+        "0.98": {
+          "total_cost": 1481303.8180020528,
+          "fill_rate_weighted": 0.9065149098297856,
+          "avg_on_hand": 14.070926902311296
+        }
+      }
+    },
+    "chronos_comono": {
+      "aim": "target_quantile",
+      "best_aim": 0.8,
+      "at_grid_boundary": false,
+      "best": {
+        "n_series": 500,
+        "fill_rate_weighted": 0.9569791409094176,
+        "fill_rate_macro": 0.8597158210307796,
+        "n_series_zero_demand": 0,
+        "total_cost": 1327960.5969781429,
+        "holding_cost": 918242.4110485725,
+        "stockout_cost": 409718.18592957035,
+        "avg_on_hand": 21.86291454877554,
+        "stockout_day_rate": 3.008,
+        "ordered_units": 75771.90918029286
+      },
+      "grid": {
+        "0.1": {
+          "total_cost": 6212805.410427831,
+          "fill_rate_weighted": 0.3614863172928563,
+          "avg_on_hand": 3.137768221261423
+        },
+        "0.2": {
+          "total_cost": 5291929.927589731,
+          "fill_rate_weighted": 0.4614679910700179,
+          "avg_on_hand": 3.8835059243612258
+        },
+        "0.3": {
+          "total_cost": 4462551.583886452,
+          "fill_rate_weighted": 0.5523707843205558,
+          "avg_on_hand": 4.749065386380291
+        },
+        "0.4": {
+          "total_cost": 3647511.8026637062,
+          "fill_rate_weighted": 0.6432862484677438,
+          "avg_on_hand": 5.958892382343876
+        },
+        "0.5": {
+          "total_cost": 2828776.243112622,
+          "fill_rate_weighted": 0.736813174319657,
+          "avg_on_hand": 7.672886655059111
+        },
+        "0.6": {
+          "total_cost": 2078324.2559887376,
+          "fill_rate_weighted": 0.8272113100171095,
+          "avg_on_hand": 10.30321145980437
+        },
+        "0.7": {
+          "total_cost": 1534846.8594680596,
+          "fill_rate_weighted": 0.9031519851544371,
+          "avg_on_hand": 14.583201238171995
+        },
+        "0.8": {
+          "total_cost": 1327960.5969781429,
+          "fill_rate_weighted": 0.9569791409094176,
+          "avg_on_hand": 21.86291454877554
+        },
+        "0.9": {
+          "total_cost": 1704239.7635038607,
+          "fill_rate_weighted": 0.9817036805252175,
+          "avg_on_hand": 36.42835530377809
+        }
+      }
+    }
+  },
+  "winner": "ma28"
+}

@@ -1,0 +1,105 @@
+{
+  "run": {
+    "timestamp_utc": "2026-08-08T11:16:27+00:00",
+    "n_series": 500,
+    "sim_days": 84,
+    "lead_time": 7,
+    "review_period": 7,
+    "cover": 14,
+    "holding_cost": 1.0,
+    "stockout_cost": 126.0,
+    "service_level": 0.9,
+    "service_level_single_period": 0.9921259842519685,
+    "observe": "demand",
+    "chronos": {
+      "model": "autogluon/chronos-bolt-small",
+      "context_len": 512,
+      "qlevels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ]
+    }
+  },
+  "baseline_policy": "fixed_qty",
+  "summary": {
+    "fixed_qty": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.9297578884699345,
+      "fill_rate_macro": 0.8859195807672756,
+      "n_series_zero_demand": 0,
+      "total_cost": 1522605.75,
+      "holding_cost": 853640.25,
+      "stockout_cost": 668965.5,
+      "avg_on_hand": 20.324767857142856,
+      "stockout_day_rate": 3.592,
+      "ordered_units": 74307.25
+    },
+    "ma28_nosafety": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.8685519613679963,
+      "fill_rate_macro": 0.7899750630192658,
+      "n_series_zero_demand": 0,
+      "total_cost": 1689340.0,
+      "holding_cost": 437467.0,
+      "stockout_cost": 1251873.0,
+      "avg_on_hand": 10.415880952380952,
+      "stockout_day_rate": 7.1,
+      "ordered_units": 62350.5
+    },
+    "ma28": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.946075510719495,
+      "fill_rate_macro": 0.9112333565446433,
+      "n_series_zero_demand": 0,
+      "total_cost": 1182869.3039605143,
+      "holding_cost": 669308.1061548803,
+      "stockout_cost": 513561.1978056356,
+      "avg_on_hand": 15.935907289401912,
+      "stockout_day_rate": 2.876,
+      "ordered_units": 71478.5149610619
+    },
+    "oracle": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.995799431104055,
+      "fill_rate_macro": 0.9936737705502785,
+      "n_series_zero_demand": 0,
+      "total_cost": 412653.0,
+      "holding_cost": 372648.0,
+      "stockout_cost": 40005.0,
+      "avg_on_hand": 8.872571428571428,
+      "stockout_day_rate": 0.186,
+      "ordered_units": 64906.5
+    },
+    "chronos_comono": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.9817036805252175,
+      "fill_rate_macro": 0.9528496786768781,
+      "n_series_zero_demand": 0,
+      "total_cost": 1704239.7635038607,
+      "holding_cost": 1529990.9227586798,
+      "stockout_cost": 174248.84074518085,
+      "avg_on_hand": 36.42835530377809,
+      "stockout_day_rate": 0.964,
+      "ordered_units": 85942.9165642336
+    },
+    "chronos_normal": {
+      "n_series": 500,
+      "fill_rate_weighted": 0.859101356020402,
+      "fill_rate_macro": 0.6929584644604738,
+      "n_series_zero_demand": 0,
+      "total_cost": 1816214.7642110065,
+      "holding_cost": 474336.9395560627,
+      "stockout_cost": 1341877.8246549438,
+      "avg_on_hand": 11.293736656096732,
+      "stockout_day_rate": 9.758,
+      "ordered_units": 62013.00534225278
+    }
+  }
+}
