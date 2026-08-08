@@ -39,11 +39,14 @@ OrderFn = Callable[[Context], float]
 def simulate(history: np.ndarray, demand: np.ndarray, order_fn: OrderFn, *,
              lead_time: int, review_period: int, holding_cost: float,
              stockout_cost: float, initial_stock: float | None = None,
-             observe: str = "demand") -> dict:
+             observe: str = "demand", on_review=None) -> dict:
     """한 시리즈를 시뮬레이션하고 결정 품질 지표를 돌려준다.
 
-    history — 시뮬레이션 시작 이전의 실제 수요(정책의 초기 이력)
-    demand  — 시뮬레이션 구간의 실제 수요
+    history   — 시뮬레이션 시작 이전의 실제 수요(정책의 초기 이력)
+    demand    — 시뮬레이션 구간의 실제 수요
+    on_review — (ctx, q)를 받는 콜백. 발주 시점의 상태와 결정을 밖으로 흘려보낸다.
+                에이전트가 '오늘 무엇을 발주할지' 판단할 때 보는 것과 같은 스냅샷이라,
+                시뮬레이션과 에이전트가 서로 다른 세계를 보지 않도록 여기서 공급한다.
     """
     if observe not in ("demand", "sales"):
         raise ValueError(f"observe는 'demand' 또는 'sales' — 받은 값: {observe!r}")
@@ -78,15 +81,18 @@ def simulate(history: np.ndarray, demand: np.ndarray, order_fn: OrderFn, *,
         if t % review_period == 0:
             # arrivals[t]는 이미 on_hand에 반영됐으므로 미도착분은 t+1 이후만 센다
             ip = on_hand + float(arrivals[t + 1:].sum())
-            q = float(order_fn(Context(review_idx=t // review_period, t=t,
-                                       on_hand=on_hand, inventory_position=ip,
-                                       observed=np.asarray(observed, dtype=float),
-                                       cover=cover)))
+            ctx = Context(review_idx=t // review_period, t=t,
+                          on_hand=on_hand, inventory_position=ip,
+                          observed=np.asarray(observed, dtype=float),
+                          cover=cover)
+            q = float(order_fn(ctx))
             if q < 0 or not np.isfinite(q):
                 raise ValueError(f"발주량은 유한한 0 이상이어야 한다 (t={t}, q={q})")
             if q > 0:
                 arrivals[t + lead_time] += q
                 orders.append((t, q))
+            if on_review is not None:
+                on_review(ctx, q)
 
         observed.append(d if observe == "demand" else sales)
         daily_on_hand[t] = on_hand

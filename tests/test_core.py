@@ -131,6 +131,47 @@ def test_invalid_inputs_raise():
         run(np.ones(3), lambda ctx: float("nan"))
 
 
+def test_extract_numbers_survives_korean_units():
+    """한국어 단위가 숫자에 바로 붙어도 소수부가 잘리면 안 된다.
+
+    회귀 테스트 — (?![\\w]) 후행 조건을 쓰면 '개'가 \\w로 잡혀 백트래킹으로
+    27.39가 27로 잘렸고, 근거 있는 숫자를 미근거로 집계했다.
+    """
+    from agent import extract_numbers, verify_numbers
+
+    assert extract_numbers("목표 재고는 27.39개입니다") == [27.39]
+    assert extract_numbers("1,234.5kg 주문") == [1234.5]
+    assert extract_numbers("1. 첫째 항목 3개") == [3.0]      # 목록 번호는 제외
+    v = verify_numbers("재고 0개, 목표 27.39개", {"on_hand": 0.0, "target": 27.39})
+    assert v["n_unmatched"] == 0 and v["grounded_rate"] == 1.0
+
+
+def test_verify_numbers_flags_invented_values():
+    """도구 출력에 없는 숫자는 값까지 남겨 사람이 확인할 수 있어야 한다."""
+    from agent import verify_numbers
+
+    v = verify_numbers("목표 27.39개, 리드타임 30일", {"target": 27.39})
+    assert v["n_unmatched"] == 1 and v["unmatched"] == [30.0]
+    assert v["grounded_rate"] == pytest.approx(0.5)
+
+
+def test_ratio_facts_may_be_written_as_percent():
+    """비율 사실의 백분율 표기는 정상 서술 — 오탐으로 잡으면 게이트를 못 믿는다."""
+    from agent import verify_numbers
+
+    v = verify_numbers("부족 비율이 100%입니다", {"shortage_ratio": 1.0})
+    assert v["n_unmatched"] == 0
+    v = verify_numbers("부족 비율이 42%입니다", {"shortage_ratio": 1.0})
+    assert v["n_unmatched"] == 1
+
+
+def test_parse_order_qty_reads_conclusion_line():
+    from agent import parse_order_qty
+
+    assert parse_order_qty("설명...\n발주수량: 1,052.5") == pytest.approx(1052.5)
+    assert parse_order_qty("결론 없음") is None
+
+
 def test_zero_share_measures_intermittency():
     """간헐성 척도 — 바닥 레벨은 높고 집계할수록 0에 수렴한다."""
     assert zero_share([np.array([0.0, 1.0, 0.0, 2.0])]) == pytest.approx(0.5)
