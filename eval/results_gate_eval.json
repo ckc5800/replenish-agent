@@ -1,0 +1,234 @@
+{
+  "run": {
+    "timestamp_utc": "2026-08-08T13:53:10+00:00",
+    "source_reports": "C:\\Users\\art2603\\Desktop\\replenish-agent\\eval\\results_agent.json",
+    "n_reports": 20,
+    "multipliers": [
+      1.005,
+      1.02,
+      1.1,
+      1.5,
+      2.0
+    ],
+    "deltas": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "rel_tol": 0.005,
+    "abs_tol": 0.05,
+    "note": "이미 근거가 확인된 숫자만 흔들어 검출력을 잰다"
+  },
+  "by_kind": {
+    "+0.1": {
+      "n": 66,
+      "caught": 65,
+      "detection_rate": 0.9848
+    },
+    "+1.0": {
+      "n": 66,
+      "caught": 62,
+      "detection_rate": 0.9394
+    },
+    "+10.0": {
+      "n": 66,
+      "caught": 66,
+      "detection_rate": 1.0
+    },
+    "×1.005": {
+      "n": 57,
+      "caught": 50,
+      "detection_rate": 0.8772
+    },
+    "×1.02": {
+      "n": 57,
+      "caught": 55,
+      "detection_rate": 0.9649
+    },
+    "×1.1": {
+      "n": 57,
+      "caught": 55,
+      "detection_rate": 0.9649
+    },
+    "×1.5": {
+      "n": 57,
+      "caught": 56,
+      "detection_rate": 0.9825
+    },
+    "×2.0": {
+      "n": 57,
+      "caught": 51,
+      "detection_rate": 0.8947
+    }
+  },
+  "overall": {
+    "n": 483,
+    "caught": 460,
+    "detection_rate": 0.9524
+  },
+  "rel_tol_sweep": [
+    {
+      "rel_tol": 0.0005,
+      "abs_tol": 0.05,
+      "detection_rate": 0.8344,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.001,
+      "abs_tol": 0.05,
+      "detection_rate": 0.8344,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.002,
+      "abs_tol": 0.05,
+      "detection_rate": 0.824,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.005,
+      "abs_tol": 0.05,
+      "detection_rate": 0.8012,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.01,
+      "abs_tol": 0.05,
+      "detection_rate": 0.7433,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    }
+  ],
+  "abs_tol_sweep": [
+    {
+      "rel_tol": 0.005,
+      "abs_tol": 0.001,
+      "detection_rate": 0.8965,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.005,
+      "abs_tol": 0.005,
+      "detection_rate": 0.8841,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.005,
+      "abs_tol": 0.01,
+      "detection_rate": 0.8675,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.005,
+      "abs_tol": 0.02,
+      "detection_rate": 0.8447,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    },
+    {
+      "rel_tol": 0.005,
+      "abs_tol": 0.05,
+      "detection_rate": 0.8012,
+      "flagged_on_clean": 2,
+      "total_numbers": 68
+    }
+  ],
+  "missed_cause": {
+    "same_fact_tolerance": 2,
+    "absorbed_by_other_fact": 10,
+    "note": "다른 사실에 얹힌 건은 허용 오차를 조여도 잡히지 않는다"
+  },
+  "missed_examples": [
+    {
+      "sku": "FOODS_3_276_CA_1",
+      "kind": "+1.0",
+      "original": 0.0,
+      "mutated": 1.0,
+      "absorbed_by": "recent_mean"
+    },
+    {
+      "sku": "FOODS_3_594_CA_1",
+      "kind": "+1.0",
+      "original": 0.0,
+      "mutated": 1.0,
+      "absorbed_by": "shortage_ratio"
+    },
+    {
+      "sku": "HOBBIES_1_146_CA_1",
+      "kind": "+1.0",
+      "original": 0.0,
+      "mutated": 1.0,
+      "absorbed_by": "shortage_ratio"
+    },
+    {
+      "sku": "HOBBIES_1_146_CA_1",
+      "kind": "×1.005",
+      "original": 0.571,
+      "mutated": 0.57,
+      "absorbed_by": "recent_mean"
+    },
+    {
+      "sku": "HOBBIES_1_146_CA_1",
+      "kind": "×1.5",
+      "original": 0.571,
+      "mutated": 0.86,
+      "absorbed_by": "recent_std"
+    },
+    {
+      "sku": "HOBBIES_1_146_CA_1",
+      "kind": "×2.0",
+      "original": 7.0,
+      "mutated": 14.0,
+      "absorbed_by": "cover"
+    },
+    {
+      "sku": "HOBBIES_2_116_CA_1",
+      "kind": "+1.0",
+      "original": 0.0,
+      "mutated": 1.0,
+      "absorbed_by": "shortage_ratio"
+    },
+    {
+      "sku": "HOBBIES_2_116_CA_1",
+      "kind": "×1.005",
+      "original": 0.321,
+      "mutated": 0.32,
+      "absorbed_by": "recent_mean"
+    },
+    {
+      "sku": "HOBBIES_2_116_CA_1",
+      "kind": "×2.0",
+      "original": 7.0,
+      "mutated": 14.0,
+      "absorbed_by": "cover"
+    },
+    {
+      "sku": "HOUSEHOLD_1_065_CA_1",
+      "kind": "×2.0",
+      "original": 7.0,
+      "mutated": 14.0,
+      "absorbed_by": "cover"
+    },
+    {
+      "sku": "HOUSEHOLD_2_071_CA_1",
+      "kind": "×2.0",
+      "original": 7.0,
+      "mutated": 14.0,
+      "absorbed_by": "cover"
+    },
+    {
+      "sku": "FOODS_1_032_CA_1",
+      "kind": "×1.1",
+      "original": 80.68,
+      "mutated": 88.75,
+      "absorbed_by": "shortage_ratio×100"
+    }
+  ]
+}

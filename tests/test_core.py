@@ -159,6 +159,32 @@ def test_verify_numbers_flags_invented_values():
     assert v["grounded_rate"] == pytest.approx(0.5)
 
 
+def test_default_tolerance_absorbs_rounding_but_not_errors():
+    """기본 허용 오차는 gate_eval의 변이 주입으로 고른 값(rel 0.001 / abs 0.005)이다.
+
+    두 성질을 동시에 만족해야 한다 — 세 자리 사실을 두 자리로 인용한 정상 서술은
+    통과하고, 그보다 큰 어긋남은 걸린다. 느슨해지면 검출률이 95.2%→80.1%로 떨어진다.
+    """
+    from agent import verify_numbers
+
+    assert verify_numbers("평균 0.57개", {"recent_mean": 0.571})["n_unmatched"] == 0
+    assert verify_numbers("평균 0.6개", {"recent_mean": 0.571})["n_unmatched"] == 1
+    assert verify_numbers("목표 27.39개", {"target": 27.39})["n_unmatched"] == 0
+    assert verify_numbers("목표 27.49개", {"target": 27.39})["n_unmatched"] == 1
+
+
+def test_gate_cannot_tell_which_fact_a_claim_refers_to():
+    """게이트의 구조적 한계 — 값이 '어떤' 사실과 맞기만 하면 통과한다.
+
+    재고를 목표 재고 값으로 잘못 말해도 숫자 자체는 사실 목록에 있으므로 잡히지 않는다.
+    허용 오차를 조여도 고쳐지지 않는 종류의 실패라 문서에 남긴다.
+    """
+    from agent import verify_numbers
+
+    facts = {"on_hand": 3.0, "target_stock": 75.6}
+    assert verify_numbers("현재 재고는 75.6개입니다", facts)["n_unmatched"] == 0
+
+
 def test_ratio_facts_may_be_written_as_percent():
     """비율 사실의 백분율 표기는 정상 서술 — 오탐으로 잡으면 게이트를 못 믿는다."""
     from agent import verify_numbers
@@ -180,6 +206,38 @@ def test_parse_order_qty_reads_conclusion_line():
     assert parse_order_qty("발주 수량은 약 52개") == pytest.approx(52.0)
     # 중간 계산에도 같은 라벨이 나온다 — 결론은 마지막 것이다
     assert parse_order_qty("발주수량: 10\n다시 계산\n발주수량: 52") == pytest.approx(52.0)
+
+
+def test_evaluate_is_order_independent():
+    """앞선 평가가 뒤 평가에 영향을 주면 안 된다.
+
+    회귀 테스트 — 레벨을 순회하며 평가할 때 부호검정 p값을 품절 비용 변수 p에
+    덮어써서, 두 번째 레벨부터 품절이 사실상 공짜가 됐다(승자가 통째로 뒤집혔다).
+    같은 입력이면 호출 순서와 무관하게 같은 결과가 나와야 한다.
+    """
+    rng = np.random.default_rng(3)
+    a_set = [rng.poisson(2.0, size=200).astype(float) for _ in range(3)]
+    b_set = [rng.poisson(9.0, size=200).astype(float) for _ in range(3)]
+
+    alone = evaluate(a_set, None, holding=1.0, stockout=126.0)
+    evaluate(b_set, None, holding=1.0, stockout=126.0)
+    after = evaluate(a_set, None, holding=1.0, stockout=126.0)
+    for name in alone:
+        assert alone[name]["total_cost"] == pytest.approx(after[name]["total_cost"])
+
+
+def test_sign_test_matches_known_values():
+    """부호 검정 — '애매하다'를 인상이 아니라 값으로 말하기 위한 도구."""
+    from run_levels import sign_test
+
+    assert sign_test(5, 10) == pytest.approx(1.0)             # 완전 무작위
+    assert sign_test(9, 10) == pytest.approx(0.021484, abs=1e-6)
+    assert sign_test(10, 10) == pytest.approx(0.001953, abs=1e-6)
+    assert sign_test(40, 70) > 0.05        # store_dept의 40/70은 유의하지 않다
+    assert sign_test(348, 500) < 0.001     # bottom의 348/500은 뚜렷하다
+    assert sign_test(0, 0) == 1.0
+    # 방향이 반대여도 같은 값 — 양측 검정이다
+    assert sign_test(9, 10) == pytest.approx(sign_test(1, 10))
 
 
 def test_zero_share_measures_intermittency():

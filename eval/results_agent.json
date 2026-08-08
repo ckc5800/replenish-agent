@@ -1,7 +1,7 @@
 {
   "run": {
-    "timestamp_utc": "2026-08-08T13:35:50+00:00",
-    "run_id": "20260808T132731Z",
+    "timestamp_utc": "2026-08-08T13:53:01+00:00",
+    "run_id": "20260808T134445Z",
     "model": "qwen2.5:3b",
     "top_n": 20,
     "repeats": 3,
@@ -11,7 +11,7 @@
       "A",
       "B"
     ],
-    "trace": "trace_agent_20260808T132731Z.jsonl"
+    "trace": "trace_agent_20260808T134445Z.jsonl"
   },
   "across_repeats": {
     "A_tool_math": {
@@ -118,9 +118,9 @@
       "n": 1,
       "n_failed": 0,
       "fail_rate": 0.0,
-      "latency_ms_p50": 747.2,
-      "latency_ms_p95": 747.2,
-      "latency_ms_max": 747.2,
+      "latency_ms_p50": 719.7,
+      "latency_ms_p95": 719.7,
+      "latency_ms_max": 719.7,
       "prompt_tokens": 0,
       "completion_tokens": 0
     },
@@ -138,9 +138,9 @@
       "n": 60,
       "n_failed": 0,
       "fail_rate": 0.0,
-      "latency_ms_p50": 3546.0,
-      "latency_ms_p95": 4091.0,
-      "latency_ms_max": 7604.6,
+      "latency_ms_p50": 3536.3,
+      "latency_ms_p95": 4054.0,
+      "latency_ms_max": 7528.4,
       "prompt_tokens": 15450,
       "completion_tokens": 6820
     },
@@ -158,9 +158,9 @@
       "n": 60,
       "n_failed": 0,
       "fail_rate": 0.0,
-      "latency_ms_p50": 4504.9,
-      "latency_ms_p95": 5511.9,
-      "latency_ms_max": 5742.1,
+      "latency_ms_p50": 4483.0,
+      "latency_ms_p95": 5436.4,
+      "latency_ms_max": 5589.6,
       "prompt_tokens": 16455,
       "completion_tokens": 13746
     },

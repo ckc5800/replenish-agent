@@ -1,6 +1,6 @@
 {
   "run": {
-    "timestamp_utc": "2026-08-08T11:39:49+00:00",
+    "timestamp_utc": "2026-08-08T13:58:50+00:00",
     "sim_days": 84,
     "lead_time": 7,
     "review_period": 7,
@@ -19,7 +19,10 @@
       "paired_vs_runner_up": {
         "runner_up": "fixed_qty",
         "wins": 348,
-        "n": 500
+        "n_decided": 500,
+        "n": 500,
+        "n_ties": 0,
+        "sign_test_p": 0.0
       },
       "summary": {
         "fixed_qty": {
@@ -103,7 +106,10 @@
       "paired_vs_runner_up": {
         "runner_up": "ma28",
         "wins": 9,
-        "n": 10
+        "n_decided": 10,
+        "n": 10,
+        "n_ties": 0,
+        "sign_test_p": 0.0215
       },
       "summary": {
         "fixed_qty": {
@@ -187,7 +193,10 @@
       "paired_vs_runner_up": {
         "runner_up": "ma28",
         "wins": 40,
-        "n": 70
+        "n_decided": 70,
+        "n": 70,
+        "n_ties": 0,
+        "sign_test_p": 0.282
       },
       "summary": {
         "fixed_qty": {
@@ -271,7 +280,10 @@
       "paired_vs_runner_up": {
         "runner_up": "chronos_normal",
         "wins": 1,
-        "n": 1
+        "n_decided": 1,
+        "n": 1,
+        "n_ties": 0,
+        "sign_test_p": 1.0
       },
       "summary": {
         "fixed_qty": {
