@@ -127,11 +127,15 @@ def tool_facts(snap: dict) -> dict:
 
 # ---------------------------------------------------------------- 숫자 검증 게이트
 
-# 천 단위 콤마와 소수점을 허용. 앞쪽 lookbehind가 단어 중간의 숫자(qwen2.5 등)를 막는다.
-# 후행 조건을 (?![\w])로 두면 안 된다 — 한국어 단위가 숫자에 바로 붙어("27.39개")
-# 파이썬 정규식에서 '개'가 \w로 잡히고, 백트래킹으로 소수부가 잘려 27만 남는다.
-# 실제로 그 버그 때문에 근거 있는 숫자가 미근거로 집계됐다(근거율 16.7%로 오측정).
-NUM_RE = re.compile(r"(?<![\w.,])\d{1,3}(?:,\d{3})*(?:\.\d+)?(?!\d)")
+# 숫자 인용 추출. 이 정규식은 두 번 틀렸고, 두 번 다 지표를 잘못된 방향으로 움직였다:
+#  ① 후행 조건을 (?![\w])로 두면 한국어 단위가 숫자에 바로 붙을 때("27.39개")
+#     '개'가 \w로 잡혀 백트래킹으로 소수부가 잘리고 27만 남는다 → 근거 있는 숫자를
+#     미근거로 집계(근거율 16.7%로 과소 측정).
+#  ② 정수부를 \d{1,3}(?:,\d{3})*로 두면 콤마 없는 4자리 이상("1234.5")이 아예
+#     매치되지 않아 검사 대상에서 통째로 빠진다 → 근거 없는 숫자가 세어지지 않아
+#     근거율이 과대 측정. 콤마 있는 케이스만 테스트해서 오래 숨어 있었다.
+# \d+로 시작하면 "1234"와 "1,234"를 모두 잡는다.
+NUM_RE = re.compile(r"(?<![\w.,])\d+(?:,\d{3})*(?:\.\d+)?(?!\d)")
 LIST_MARKER_RE = re.compile(r"^\s*\d+\s*[.)]\s", re.MULTILINE)
 
 
@@ -206,7 +210,11 @@ SYSTEM_B = (
     "'발주수량: <숫자>' 형식으로 결론을 적는다."
 )
 
-ORDER_QTY_RE = re.compile(r"발주\s*수량\s*[:：]\s*([\d,]+(?:\.\d+)?)")
+# 결론 줄에서 발주량을 읽는다. 라벨과 숫자 사이에 마크다운 강조나 조사가 끼어도
+# 잡아야 하고("**발주수량**: 52"), 중간 계산에도 같은 라벨이 나오므로 **마지막** 매치를
+# 답으로 본다(프롬프트가 마지막 줄에 결론을 쓰라고 지시한다). 초기 구현은 둘 다
+# 놓쳐서 LLM의 계산 오차를 과대 측정하고 파서 실패를 LLM 탓으로 돌렸다.
+ORDER_QTY_RE = re.compile(r"발주\s*수량[^\d\n]{0,12}?(\d+(?:,\d{3})*(?:\.\d+)?)")
 
 
 def prompt_a(snap: dict) -> list[dict]:
@@ -231,10 +239,10 @@ def prompt_b(snap: dict, service_level: float) -> list[dict]:
 
 
 def parse_order_qty(text: str) -> float | None:
-    m = ORDER_QTY_RE.search(text)
-    if not m:
+    matches = list(ORDER_QTY_RE.finditer(text))
+    if not matches:
         return None
     try:
-        return float(m.group(1).replace(",", ""))
+        return float(matches[-1].group(1).replace(",", ""))
     except ValueError:
         return None

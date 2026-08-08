@@ -142,6 +142,10 @@ def test_extract_numbers_survives_korean_units():
     assert extract_numbers("목표 재고는 27.39개입니다") == [27.39]
     assert extract_numbers("1,234.5kg 주문") == [1234.5]
     assert extract_numbers("1. 첫째 항목 3개") == [3.0]      # 목록 번호는 제외
+    # 콤마 없는 4자리 이상도 반드시 잡혀야 한다 — 놓치면 검사 대상에서 빠져
+    # 근거율이 부풀려진다(집계 레벨은 수요가 네 자리라 전부 이 경로다)
+    assert extract_numbers("재고 1234개") == [1234.0]
+    assert extract_numbers("합계 43387.3") == [43387.3]
     v = verify_numbers("재고 0개, 목표 27.39개", {"on_hand": 0.0, "target": 27.39})
     assert v["n_unmatched"] == 0 and v["grounded_rate"] == 1.0
 
@@ -170,6 +174,12 @@ def test_parse_order_qty_reads_conclusion_line():
 
     assert parse_order_qty("설명...\n발주수량: 1,052.5") == pytest.approx(1052.5)
     assert parse_order_qty("결론 없음") is None
+    # 마크다운 강조가 라벨을 감싸도 읽어야 한다 — 못 읽으면 파서 결함이
+    # 'LLM 파싱 실패'로 집계된다
+    assert parse_order_qty("**발주수량**: 52") == pytest.approx(52.0)
+    assert parse_order_qty("발주 수량은 약 52개") == pytest.approx(52.0)
+    # 중간 계산에도 같은 라벨이 나온다 — 결론은 마지막 것이다
+    assert parse_order_qty("발주수량: 10\n다시 계산\n발주수량: 52") == pytest.approx(52.0)
 
 
 def test_zero_share_measures_intermittency():
