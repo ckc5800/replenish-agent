@@ -18,12 +18,22 @@
 import argparse
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 
 import agent
-from config import (EVAL_DIR, HOLDING_COST, LEAD_TIME, REVIEW_PERIOD,
+from config import (EVAL_DIR, HOLDING_COST, LEAD_TIME, REVIEW_PERIOD, ROOT,
                     STOCKOUT_COST, critical_ratio_multiperiod)
+
+
+def repo_relative(path: str) -> str:
+    """결과 파일에 절대 경로를 남기지 않는다 — 공개 저장소에 사용자명이 새어 나간다."""
+    p = Path(path).resolve()
+    try:
+        return p.relative_to(ROOT).as_posix()
+    except ValueError:
+        return p.name
 
 # 곱셈 섭동은 상대 오차, 덧셈 섭동은 절대 오차를 흉내 낸다.
 # 작은 폭을 일부러 포함한다 — 게이트가 어디서부터 눈이 머는지가 알고 싶은 것이다.
@@ -193,7 +203,8 @@ def main():
     out = EVAL_DIR / args.out
     out.write_text(json.dumps({
         "run": {"timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "source_reports": args.reports, "n_reports": len(reports),
+                "source_reports": repo_relative(args.reports),
+                "n_reports": len(reports),
                 "multipliers": MULTIPLIERS, "deltas": DELTAS,
                 "rel_tol": 0.005, "abs_tol": 0.05,
                 "note": "이미 근거가 확인된 숫자만 흔들어 검출력을 잰다"},
