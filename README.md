@@ -1,5 +1,7 @@
 # replenish-agent
 
+[![ci](https://github.com/ckc5800/replenish-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ckc5800/replenish-agent/actions/workflows/ci.yml)
+
 **수요 예측을 발주 결정으로 바꾸는 층을 만들고, 결과를 예측 지표가 아니라 재고 비용·서비스 수준으로 잰다.**
 
 [demand-forecast](https://github.com/ckc5800/demand-forecast)가 "제로샷 파운데이션 모델이 튜닝된 베이스라인을 이기는가"를 예측 지표로 물었다면, 이 저장소는 그 다음 질문을 잰다 — **예측이 좋아지면 발주 결정도 좋아지는가.**
